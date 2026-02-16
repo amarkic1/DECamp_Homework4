@@ -1,0 +1,58 @@
+models:
+  - name: stg_green_tripdata
+    description: >
+      Staging model for green taxi trip data. Standardizes column names
+      and data types from the raw green_tripdata source.
+    columns:
+      - name: vendor_id
+        description: Taxi technology provider (1 = Creative Mobile Technologies, 2 = VeriFone Inc.)
+        data_tests:
+          - not_null
+      - name: pickup_datetime
+        description: Date and time when the meter was engaged
+        data_tests:
+          - not_null
+      - name: pickup_location_id
+        description: TLC Taxi Zone where the meter was engaged
+      - name: dropoff_location_id
+        description: TLC Taxi Zone where the meter was disengaged
+      - name: payment_type
+        description: Payment method code (1=Credit card, 2=Cash, 3=No charge, 4=Dispute, 5=Unknown, 6=Voided)
+
+  - name: stg_yellow_tripdata
+    description: >
+      Staging model for yellow taxi trip data. Standardizes column names
+      and data types from the raw yellow_tripdata source.
+    columns:
+      - name: vendor_id
+        description: Taxi technology provider (1 = Creative Mobile Technologies, 2 = VeriFone Inc.)
+        data_tests:
+          - not_null
+      - name: pickup_datetime
+        description: Date and time when the meter was engaged
+        data_tests:
+          - not_null
+      - name: pickup_location_id
+        description: TLC Taxi Zone where the meter was engaged
+      - name: dropoff_location_id
+        description: TLC Taxi Zone where the meter was disengaged
+      - name: payment_type
+        description: Payment method code (1=Credit card, 2=Cash, 3=No charge, 4=Dispute, 5=Unknown, 6=Voided)
+
+  - name: stg_fhv_tripdata
+    description: >
+      Staging model for For-Hire Vehicle (FHV) trip data. Filters out records
+      where dispatching_base_num is null and renames fields to match project conventions.
+    columns:
+      - name: dispatching_base_num
+        description: TLC base license number of the dispatching base
+        data_tests:
+          - not_null
+      - name: pickup_location_id
+        description: TLC Taxi Zone where the trip started
+      - name: dropoff_location_id
+        description: TLC Taxi Zone where the trip ended
+      - name: pickup_datetime
+        description: Date and time of the trip pickup
+      - name: dropoff_datetime
+        description: Date and time of the trip dropoff

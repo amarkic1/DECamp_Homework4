@@ -1,0 +1,6 @@
+data/
+*.parquet
+*.csv.gz
+taxi_rides_ny/target/
+taxi_rides_ny/dbt_packages/
+taxi_rides_ny/logs/
